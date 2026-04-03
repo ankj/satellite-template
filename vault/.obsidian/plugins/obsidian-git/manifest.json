@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-git",
+  "name": "Obsidian Git",
+  "version": "2.38.0",
+  "minAppVersion": "0.15.0",
+  "description": "Backup your vault with git.",
+  "author": "Vinzent",
+  "authorUrl": "https://github.com/denolehov/obsidian-git",
+  "isDesktopOnly": false
+}

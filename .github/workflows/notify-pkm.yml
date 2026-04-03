@@ -1,0 +1,21 @@
+name: Notify PKM Hub
+
+on:
+  push:
+    paths:
+      - 'outbox/**'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    # Only trigger if outbox files were added/modified (not deleted)
+    if: github.event_name == 'push'
+    steps:
+      - name: Send repository_dispatch to PKM hub
+        run: |
+          REPO_NAME=$(echo "${{ github.repository }}" | cut -d'/' -f2)
+          curl -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.PKM_PAT }}" \
+            https://api.github.com/repos/ankj/pkm/dispatches \
+            -d "{\"event_type\":\"satellite-update\",\"client_payload\":{\"source\":\"${REPO_NAME}\",\"timestamp\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}}"

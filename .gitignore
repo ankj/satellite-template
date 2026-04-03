@@ -1,0 +1,15 @@
+# Obsidian device-specific files
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/plugins/*/data.json
+**/.obsidian/plugins/*/cache/
+**/.obsidian/themes/
+.trash/
+.DS_Store
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local
