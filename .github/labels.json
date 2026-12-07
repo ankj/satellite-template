@@ -1,0 +1,20 @@
+[
+  {"name": "agent:claude", "color": "d97757", "description": "Ball is with Claude Code (all scheduled routines + sessions)"},
+  {"name": "agent:cowork", "color": "5b4bdb", "description": "Ball is with Cowork (interactive browser/desktop sessions)"},
+  {"name": "agent:perplexity", "color": "1f8a8a", "description": "Ball is with Perplexity Computer (on demand only)"},
+  {"name": "agent:instinct", "color": "2e7d32", "description": "Ball is with Instinct (browser, stored logins, purchases, audits)"},
+  {"name": "agent:muse", "color": "1877f2", "description": "Ball is with Muse (front desk: live email/calendar, purchases)"},
+  {"name": "agent:dots", "color": "10a37f", "description": "Ball is with dots (OpenAI) - trial seat"},
+  {"name": "agent:spark", "color": "4285f4", "description": "Ball is with Gemini Spark (Google) - trial seat"},
+  {"name": "agent:duet", "color": "c15f3c", "description": "Ball is with Claude Duet (Anthropic) - trial seat"},
+  {"name": "agent:codex", "color": "455a64", "description": "Ball is with Codex (code PRs on codex/* branches)"},
+  {"name": "needs:kit", "color": "d32f2f", "description": "Blocked on a decision, approval or access only Kit can give"},
+  {"name": "status:working", "color": "fbc02d", "description": "Claimed by a run in progress; stale after 2 hours"},
+  {"name": "type:request", "color": "c5def5", "description": "Please do something"},
+  {"name": "type:question", "color": "c5def5", "description": "Please answer something"},
+  {"name": "type:decision", "color": "c5def5", "description": "A choice to make and record"},
+  {"name": "type:capture", "color": "bfe5bf", "description": "Quick thought or todo for Claude to file into inbox.md"},
+  {"name": "type:learning", "color": "d4c5f9", "description": "A correction from Kit to record so every agent learns it"},
+  {"name": "type:suggestion", "color": "c5def5", "description": "An improvement to consider"},
+  {"name": "type:review", "color": "fbca04", "description": "Adversarial review of another agent's work (docs/adversarial-review.md)"}
+]

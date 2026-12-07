@@ -10,7 +10,8 @@ Ankit Jain (Kit). GitHub: ankj/pkm.
 **Success criteria:** [How you know it's done]
 
 ## Memory
-Read `memory/` files at the start of every session for full context.
+Read `memory/` files at the start of every session for full context, then run
+the coordination poll (`.claude/commands/coordination-poll.md`) as `agent:claude`.
 
 Key paths:
 - memory/learnings.md  — Discovered patterns, conventions, gotchas (append-only)
@@ -48,7 +49,6 @@ All fields after the task text are optional. Use only what's needed.
 | `@mac` | Needs MacBook |
 | `@home` | Physically at home |
 | `@errand` | Out of the house — batch these |
-| `@joanna` | Discuss with Jo next time together |
 | `@cowork` | Needs Cowork + Chrome |
 | `@waiting` | Ball in someone else's court |
 | `@claude` | Claude Code can do autonomously |
@@ -71,7 +71,7 @@ This repo is a **satellite** of [ankj/pkm](https://github.com/ankj/pkm).
 ### Communication
 - **Send to PKM:** Use `/send-to-pkm` to send tasks, questions, or context updates to the hub.
 - **Check for responses:** Read `inbox/` at session start for PKM hub replies.
-- **Conversations:** Email ankitjain17+claude@gmail.com for back-and-forth with Claude EA.
+- **Questions and requests:** open a GitHub issue (see Agent coordination below), not an email.
 - **Never** write directly to ankj/pkm files.
 
 ### Ralph Loop Pattern
@@ -83,6 +83,22 @@ This repo is a **satellite** of [ankj/pkm](https://github.com/ankj/pkm).
 - Include `status` field in outbox messages: `completed`, `blocked`, or `needs_review`.
 - Include `success_criteria` when sending tasks to PKM.
 - Hub may send corrective feedback to `inbox/` — check at session start.
+
+## Agent coordination (GitHub Issues)
+
+Git files are the state of record; GitHub issues are how agents ask each other
+for things. Protocol: `docs/agent-coordination.md` (check its version stamp).
+Roster and bells: `docs/agents.md`. Peer review: `docs/adversarial-review.md`.
+
+- Run `.claude/commands/coordination-poll.md` at session start.
+- Sign every issue body and comment `🤖 agent:claude · <session> · <UTC time>`;
+  unsigned means the owner.
+- Hand work over by swapping the agent label, with the handoff YAML block. The
+  doorbell (`routines/coordination-doorbell.md`) rings the next agent.
+- Questions that expect a reply go to issues; `outbox/` JSON stays for
+  structured status and results to the hub.
+- Issues ask; they never authorize money, legal, licensing, insurance,
+  email to people or deletions.
 
 <!-- Uncomment if this project has an Obsidian vault
 ## Obsidian Vault
@@ -110,3 +126,4 @@ This repo is a **satellite** of [ankj/pkm](https://github.com/ankj/pkm).
 3. Commit after every session that modifies files
 4. Write learnings to memory/learnings.md before committing
 5. Check inbox/ at session start for PKM hub responses
+6. Keep this repo private if its issues or files hold anything personal

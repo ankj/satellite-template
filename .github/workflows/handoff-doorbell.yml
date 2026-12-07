@@ -1,0 +1,36 @@
+name: Handoff doorbell
+
+# A HANDOFF comment on an already-labelled issue re-applies the issue's agent
+# label so the doorbell routine's "Issue -> labeled" trigger fires (protocol 1.4).
+# Since protocol 1.4 this covers every agent:* label, not just agent:claude:
+# the routine then wakes Claude or rings the other agent's bell.
+# Content-free: it reads no issue text beyond the marker and writes no comments.
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  ring:
+    if: >-
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      contains(github.event.comment.body, 'HANDOFF') &&
+      github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Re-apply the issue's agent label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          N: ${{ github.event.issue.number }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          agent=$(printf '%s\n' "$LABELS" | tr ',' '\n' | grep '^agent:' | head -n 1)
+          if [ -z "$agent" ]; then echo "no agent label"; exit 0; fi
+          gh api -X DELETE "repos/$REPO/issues/$N/labels/$agent"
+          gh api -X POST "repos/$REPO/issues/$N/labels" -f "labels[]=$agent"
