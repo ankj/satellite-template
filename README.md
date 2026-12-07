@@ -41,7 +41,19 @@ the hub (protocol 1.4):
 | `.github/ISSUE_TEMPLATE/` | Request, question, decision and suggestion templates |
 | `.github/workflows/handoff-doorbell.yml` + `scripts/doorbell-lock.sh` | Comment hand-offs ring; one doorbell run acts per turn |
 | `routines/coordination-doorbell.md` | Per-repo doorbell routine setup |
-| `TEMPLATE-CHANGELOG.md` | Template version, so repos can be brought up to date |
+| `TEMPLATE-CHANGELOG.md` + `.template/manifest.json` | Template version and owned files |
+| `scripts/template-sync.py` + `workflows/template-drift.yml` | Keep this repo in step with the template (see below) |
+
+## Staying current with the template
+
+GitHub copies a template once; later template changes never arrive on their
+own. This repo checks itself:
+
+- Every Claude session runs `python3 scripts/template-sync.py --check` first and
+  applies updates (`--apply`). Files you changed here are never overwritten; the
+  template's version lands beside them as `*.template-new` to merge.
+- A weekly workflow opens a "Template drift" issue for Claude if the repo falls
+  behind.
 
 ## Optional: Obsidian Vault
 

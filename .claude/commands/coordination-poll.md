@@ -3,7 +3,14 @@
 Protocol: `docs/agent-coordination.md` (check its version stamp first).
 Run at session start, and from any scheduled or doorbell run.
 
-## 0. Who you are
+## 0. Drift check (Claude Code)
+Run `python3 scripts/template-sync.py --check`. Exit 10 means this repo is behind
+the template: run `--apply`, merge any `*.template-new` files by hand (keep this
+repo's intent, take the template's infrastructure changes), delete them, and
+commit `Template sync vX -> vY`. Then re-read the protocol version stamp. Exit 2
+(can't reach the template) → carry on and mention it once.
+
+## 0a. Who you are
 Your label is your runtime: Claude Code → `agent:claude`. Sign every body and
 comment `🤖 agent:<you> · <session or routine> · <UTC ISO time>`.
 
