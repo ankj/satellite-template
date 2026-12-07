@@ -1,0 +1,48 @@
+name: Template drift
+
+# Weekly: is this repo behind ankj/satellite-template? If so, open one issue for
+# agent:claude (which rings the doorbell or is picked up by the hub's next run).
+# Read-only apart from that issue: it never edits files.
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: github.repository != 'ankj/satellite-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with the template
+        id: drift
+        run: |
+          set +e
+          python3 scripts/template-sync.py --check > report.txt 2>&1
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat report.txt
+      - name: Open a drift issue if behind (once)
+        if: steps.drift.outputs.code == '10'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          open=$(gh api "repos/$REPO/issues?state=open&per_page=100" --jq '[.[] | select(.title | startswith("Template drift"))] | length')
+          if [ "$open" != "0" ]; then echo "drift issue already open"; exit 0; fi
+          {
+            echo "🤖 agent:template-drift · weekly check · $(date -u +%FT%TZ)"
+            echo
+            echo '```'
+            cat report.txt
+            echo '```'
+            echo
+            echo "Claude: run \`python3 scripts/template-sync.py --apply\`, merge any \`*.template-new\` files, commit \"Template sync\", and close this issue."
+          } > body.md
+          gh api "repos/$REPO/issues" -f title="Template drift: this repo is behind ankj/satellite-template" \
+            -F body=@body.md -f 'labels[]=agent:claude' -f 'labels[]=type:request' --jq .html_url

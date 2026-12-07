@@ -1,0 +1,26 @@
+{
+  "template_version": 3,
+  "source": "ankj/satellite-template",
+  "files": {
+    ".claude/commands/coordination-poll.md": "6fdb17853e5143a804799cf619c57ae025b36aec5cf6695a1406044515ad9e2f",
+    ".claude/commands/send-to-pkm.md": "ddaba859184dad655ba677e172851e773c14e0a083f92243a5066bf6c32a4b8a",
+    ".claude/commands/start.md": "1e26f78da378e899d21e420b91733e03b00a120b19ff385e76622ce9416a3bc0",
+    ".claude/commands/wrap-up.md": "76e0e9ad1c12ae071fd1b93dad3b4af269ed77471ae2158690a692e1d92247f4",
+    ".github/ISSUE_TEMPLATE/agent-decision.md": "9bb12bff8ea5ae07c56e0f05685721c22dfe9bba3e0b266ae57b53af4d7597ce",
+    ".github/ISSUE_TEMPLATE/agent-question.md": "9a03b0bc962ed25518608b8ca1a03917ad5e4faf9d2df41b02309a0baebdd947",
+    ".github/ISSUE_TEMPLATE/agent-request.md": "09f328d176dc5e96fa9d6cd6e48a24cb0e76e0ebcc05a7924a43fde009117eae",
+    ".github/ISSUE_TEMPLATE/agent-suggestion.md": "b2f0263d0b9838108e8ecc2a35d121ae2435473a41bf724462f4eb73d2abc66a",
+    ".github/labels.json": "76ce50a245104f8cf149bd5e412435564c14431596fe569e5278f5f473ab0a45",
+    ".github/workflows/handoff-doorbell.yml": "a67110c038dc798891698c4dd100f048f1a840f5ca9a0b7506a5bf8d0e46ae61",
+    ".github/workflows/labels-sync.yml": "8278f9a385bcb5378d9e61ac43059e846e004283959a0fcdd435db09ed7af535",
+    ".github/workflows/notify-pkm.yml": "e60213c6041e02bfb56feedd30675e7d2717ab06a805042ffbcd968a5294b811",
+    ".github/workflows/template-drift.yml": "57fafdd902bdeb165ea60f104424ead687af836b31238f26180a595934db12b2",
+    "AGENTS.md": "1af3d9f2a68aae2f1f7fe6d3a2751fe680d2119df34dc76121c5dfeaa9b99943",
+    "TEMPLATE-CHANGELOG.md": "08eede0cc36d732d1bcffeaa5fb0599b5d3872607f1120547f945bc8fb619aa1",
+    "docs/adversarial-review.md": "7a3686a4c9295785dd5cb42c5d1b04e422275f9ef03ee534673ea2b9f34e1391",
+    "docs/agent-coordination.md": "a0c86c7afa8f461db5c852c9750dc823c923633299820dec7bc12617a7f3e4e9",
+    "routines/coordination-doorbell.md": "0c94dd6bcddbd2e144f0ffae407709972e28b3c0c1200efa1ccfb59ea5c8be8d",
+    "scripts/doorbell-lock.sh": "d9b4b649933077188c4bc9aa0c3ddb0809aaec36a315da8a257dc964a5b58328",
+    "scripts/template-sync.py": "ffcff61c460c57e0d427ae95f307e426aa5f8cf82a6d471e454533c1983f75e4"
+  }
+}
