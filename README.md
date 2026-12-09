@@ -54,6 +54,8 @@ own. This repo checks itself:
   template's version lands beside them as `*.template-new` to merge.
 - A weekly workflow opens a "Template drift" issue for Claude if the repo falls
   behind.
+- To opt out of template files this repo doesn't need, list them in
+  `.template/exclude` (one path or wildcard per line).
 
 ## Optional: Obsidian Vault
 

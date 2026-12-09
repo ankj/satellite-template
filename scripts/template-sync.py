@@ -22,11 +22,16 @@ Usage:
   python3 scripts/template-sync.py --check   # exit 0 current, 10 behind, 2 error
   python3 scripts/template-sync.py --apply   # update files, rewrite local manifest
 
+A repo can opt out of template files it doesn't need (say, the hub-messaging
+commands in a repo that isn't a satellite): list their paths, one per line, in
+`.template/exclude`. Lines starting with # are comments; shell-style wildcards work.
+
 Run --check at session start (coordination poll, step 0). If it reports drift,
 run --apply, review any *.template-new files, and commit
 "Template sync vX -> vY".
 """
 import argparse
+import fnmatch
 import hashlib
 import json
 import pathlib
@@ -39,6 +44,7 @@ import os
 
 TEMPLATE_REPO = os.environ.get("TEMPLATE_SYNC_SOURCE", "https://github.com/ankj/satellite-template")
 MANIFEST = pathlib.Path(".template/manifest.json")
+EXCLUDE = pathlib.Path(".template/exclude")
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -57,9 +63,19 @@ def load(path: pathlib.Path) -> dict:
     return json.loads(path.read_text()) if path.exists() else {"template_version": 0, "files": {}}
 
 
+def excluded(root: pathlib.Path) -> list:
+    path = root / EXCLUDE
+    if not path.exists():
+        return []
+    return [ln.strip() for ln in path.read_text().splitlines() if ln.strip() and not ln.strip().startswith("#")]
+
+
 def plan(upstream: dict, local: dict, root: pathlib.Path):
-    """Yield (action, path) for every template-owned file."""
+    """Yield (action, path) for every template-owned file this repo hasn't opted out of."""
+    skip = excluded(root)
     for rel, up_hash in sorted(upstream["files"].items()):
+        if any(fnmatch.fnmatch(rel, pat) for pat in skip):
+            continue
         here = root / rel
         recorded = local["files"].get(rel)
         if here.exists() and sha256(here) == up_hash:
