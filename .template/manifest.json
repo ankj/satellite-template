@@ -1,5 +1,5 @@
 {
-  "template_version": 3,
+  "template_version": 4,
   "source": "ankj/satellite-template",
   "files": {
     ".claude/commands/coordination-poll.md": "6fdb17853e5143a804799cf619c57ae025b36aec5cf6695a1406044515ad9e2f",
@@ -16,11 +16,11 @@
     ".github/workflows/notify-pkm.yml": "e60213c6041e02bfb56feedd30675e7d2717ab06a805042ffbcd968a5294b811",
     ".github/workflows/template-drift.yml": "57fafdd902bdeb165ea60f104424ead687af836b31238f26180a595934db12b2",
     "AGENTS.md": "1af3d9f2a68aae2f1f7fe6d3a2751fe680d2119df34dc76121c5dfeaa9b99943",
-    "TEMPLATE-CHANGELOG.md": "08eede0cc36d732d1bcffeaa5fb0599b5d3872607f1120547f945bc8fb619aa1",
+    "TEMPLATE-CHANGELOG.md": "9fd8d9c4f6efb73b8a44132aceebe5f937750c72baff18110e8315a3b39ad90a",
     "docs/adversarial-review.md": "7a3686a4c9295785dd5cb42c5d1b04e422275f9ef03ee534673ea2b9f34e1391",
     "docs/agent-coordination.md": "a0c86c7afa8f461db5c852c9750dc823c923633299820dec7bc12617a7f3e4e9",
     "routines/coordination-doorbell.md": "0c94dd6bcddbd2e144f0ffae407709972e28b3c0c1200efa1ccfb59ea5c8be8d",
     "scripts/doorbell-lock.sh": "d9b4b649933077188c4bc9aa0c3ddb0809aaec36a315da8a257dc964a5b58328",
-    "scripts/template-sync.py": "ffcff61c460c57e0d427ae95f307e426aa5f8cf82a6d471e454533c1983f75e4"
+    "scripts/template-sync.py": "35127d9ae9b18465e50fb5380c70a7e3a11e796d3a8ac457a63937c72044cdbe"
   }
 }

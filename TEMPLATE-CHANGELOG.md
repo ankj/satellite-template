@@ -16,8 +16,10 @@ sync replaces only files a repo hasn't changed. Per-project files (README.md,
 CLAUDE.md, memory/, inbox/, outbox/, vault/) are never touched. To release:
 bump the version below, run `python3 scripts/template-manifest.py`, commit.
 
-TEMPLATE_VERSION: 3 · agent coordination protocol 1.4
+TEMPLATE_VERSION: 4 · agent coordination protocol 1.4
 
+- **4 · 2026-12-09** · `.template/exclude`: a repo can opt out of template files
+  it doesn't need (e.g. hub-messaging commands in a non-satellite repo).
 - **3 · 2026-12-07** · Drift system: `.template/manifest.json`,
   `scripts/template-sync.py` (check/apply, never overwrites local changes),
   `scripts/template-manifest.py` (release tool), weekly `template-drift`
